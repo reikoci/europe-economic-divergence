@@ -1,10 +1,8 @@
 import psycopg
 import dotenv
 import os
-import getpass
 
 dotenv.load_dotenv()
-print("Loaded .env path:", dotenv.find_dotenv())
 
 postgres_db = os.getenv("POSTGRES_DB")
 postgres_user = os.getenv("POSTGRES_USER")
