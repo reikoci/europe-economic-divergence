@@ -81,6 +81,42 @@ The initial workflow consists of:
 4. **Transformation and modelling:** dbt will be used to clean, validate, transform, and organize data into structured analytical models.
 5. **Analysis:** The resulting datasets will support economic comparisons and visualizations.
 
+
+### Architecture Overview
+
+The following diagram illustrates the planned architecture and the main data flow of the project.
+
+```mermaid
+flowchart TD
+    A[World Bank Open Data API] --> B[Python Ingestion]
+
+    B --> C[(PostgreSQL)]
+
+    C --> D[Raw Data Layer]
+
+    D --> E[dbt Transformations]
+
+    E --> F[Staging Layer]
+    F --> G[Data Warehouse]
+
+    G --> H[Data Marts]
+    H --> I[Analytics and Visualization]
+```
+
+### Database Development
+
+The initial database consists of a raw observations table. This is a starting point rather than the intended final database design.
+
+As the project develops, the database may evolve to include:
+
+- Dedicated schemas for raw, staging, intermediate, and analytical data.
+- Dimension and fact tables.
+- Additional intermediate transformation models.
+- Analytical data marts designed to support specific research questions.
+- Data quality checks and validation rules.
+- Metadata and data lineage where useful.
+
+The goal is to develop a well-structured and maintainable analytical data platform, rather than simply storing API responses in a database.
 ### Database Development
 
 The initial database consists of a raw observations table. This is a starting point rather than the intended final database design.
