@@ -96,17 +96,3 @@ def extract_data(country_code, indicator_code):
         f"{country_code} - {indicator_code}"
     )
     return None
-
-    
-# def extract_all_data():
-#     """Extract and report data for every configured country-indicator combination."""
-#     for country in COUNTRIES:
-#         for indicator in INDICATORS.keys():
-#             observations = extract_data(country, indicator)
-#             if observations is not None:
-#                 logger.info(f"Extracted {len(observations)} observations for {country} - {indicator}")
-#             else:
-#                 logger.error(f"Failed to extract data for {country} - {indicator}")
-
-# if __name__ == "__main__":
-#     extract_all_data()
